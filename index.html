@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мое письмо о супруге</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f9;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.9;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 32px 36px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 22px;
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: #1a237e;
+    }
+    .hint {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .respondent-row {
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: #f8f9fc;
+      border-radius: 8px;
+      border: 1px solid #e0e5f2;
+      font-size: 15px;
+    }
+    input[type="text"], input[type="date"] {
+      border: none;
+      border-bottom: 1.8px solid #3f51b5;
+      background: #f0f3ff;
+      padding: 2px 6px;
+      font-size: 15px;
+      font-family: inherit;
+      color: #111;
+      border-radius: 3px 3px 0 0;
+      min-width: 120px;
+      max-width: 100%;
+      margin: 0 2px;
+    }
+    input[type="text"]:focus, input[type="date"]:focus {
+      outline: none;
+      border-bottom-color: #ff5722;
+      background: #fff8e1;
+    }
+    .short { min-width: 65px; width: 70px; }
+    .medium { min-width: 160px; width: 200px; }
+    .long { min-width: 240px; width: 300px; }
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .btn-primary { background: #3f51b5; color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #303f9f; }
+    .btn-secondary { background: #e8eaf6; color: #1a237e; }
+    .btn-secondary:hover:not(:disabled) { background: #c5cae9; }
+    .status {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #2e7d32;
+      min-height: 20px;
+    }
+    .error {
+      color: #c62828;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; padding: 0; }
+      .actions, .hint, .status, .respondent-row { display: none; }
+      input[type="text"], input[type="date"] {
+        border-bottom: 1px solid #999;
+        background: transparent;
+      }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Мое письмо о супруге</h1>
+    <p class="hint">Заполните пропуски прямо в тексте письма. Когда закончите, нажмите <b>«Отправить и скачать PDF»</b> — готовый PDF скачается на устройство, а его копия отправится в папку исследователя на Google Диске. Вставленные слова в PDF будут выделены красным жирным шрифтом.</p>
+
+    <form id="letterForm">
+      <div class="respondent-row">
+        <label>Ваше имя / код участника: <input type="text" id="respondentName" class="medium" placeholder="Например, Анна"></label>
+      </div>
+
+      <p id="letterText">
+        Что я могу рассказать о самом <input type="text" class="medium" data-id="1" name="q1"> для меня человеке, моем партнере по браку?
+        Когда мы познакомились, для меня решающим было <input type="text" class="long" data-id="2" name="q2">, а для этого человека — <input type="text" class="long" data-id="3" name="q3">.
+        Впоследствии оказалось, что <input type="text" class="long" data-id="4" name="q4">.
+        Если пошутить, то из животных он (она) напоминает <input type="text" class="medium" data-id="5" name="q5">, потому что главное в нем (ней) <input type="text" class="long" data-id="6" name="q6">, а во мне, по-моему, — <input type="text" class="long" data-id="7" name="q7">.
+        Наши родители <input type="text" class="long" data-id="8" name="q8">.
+        Вступая в этот брак, больше всего мне хотелось, чтобы у нас <input type="text" class="long" data-id="9" name="q9">.
+        Для этого я <input type="text" class="long" data-id="10" name="q10">.
+        Мне кажется, мой партнер по браку хотел <input type="text" class="long" data-id="11" name="q11">.
+        Мои ожидания <input type="text" class="long" data-id="12" name="q12">.
+        В целом наш брак <input type="text" class="long" data-id="13" name="q13">.
+        Иногда мы <input type="text" class="long" data-id="14" name="q14">.
+        Тогда я <input type="text" class="long" data-id="15" name="q15">.
+        Ревность по отношению к партнеру в браке я <input type="text" class="long" data-id="16" name="q16">.
+        Мы понимаем друг друга <input type="text" class="medium" data-id="17" name="q17">, чем раньше.
+        Конечно, мы изменились, о себе могу сказать, что <input type="text" class="long" data-id="18" name="q18">, а человек, который рядом со мной, <input type="text" class="long" data-id="19" name="q19">.
+        Иногда я думаю, что, если бы все сложилось иначе, это было бы просто <input type="text" class="medium" data-id="20" name="q20">.
+        Согласившись написать это письмо, можно признать, хотя бы внутри себя, что у меня есть <input type="text" class="medium" data-id="21" name="q21">.
+        Начать с себя: во-первых, я <input type="text" class="medium" data-id="22" name="q22">, во-вторых, у меня <input type="text" class="medium" data-id="23" name="q23">, в-третьих, мне <input type="text" class="medium" data-id="24" name="q24">.
+        Существуют вещи, которые я воспринимаю как негативные качества у моего семейного партнера. Например, мне трудно переносить, когда <input type="text" class="long" data-id="25" name="q25">.
+        Впрочем, я могу мириться с тем, что <input type="text" class="long" data-id="26" name="q26">.
+        На его (ее) месте я бы не <input type="text" class="long" data-id="27" name="q27">.
+        Из положительных черт моего партнера три главные для меня — это <input type="text" class="long" data-id="28" name="q28">.
+        Работа для моего партнера — это <input type="text" class="long" data-id="29" name="q29">, а про себя я могу сказать, что моя цель — <input type="text" class="long" data-id="30" name="q30">.
+        Из развлечений я предпочитаю <input type="text" class="long" data-id="31" name="q31">, и здесь мой партнер <input type="text" class="long" data-id="32" name="q32">.
+        Если в момент свадьбы рейтинг партнера в моих глазах составлял 10 баллов, то за последнее время — <input type="text" class="short" data-id="33" name="q33"> баллов.
+        Наши трудности больше всего связаны с <input type="text" class="medium" data-id="34" name="q34"> сферой.
+        Причина этого в том, что человек, с которым оказалась связана моя жизнь, мог бы быть <input type="text" class="medium" data-id="35" name="q35">.
+        Наши взгляды на семейную жизнь практически <input type="text" class="medium" data-id="36" name="q36">.
+        Когда мы вместе, мы редко <input type="text" class="long" data-id="37" name="q37">.
+        Друзья и родственники для нас — это источник <input type="text" class="medium" data-id="38" name="q38">.
+        Остается добавить, что в отношении детей <input type="text" class="long" data-id="39" name="q39">.
+        Мне кажется, что наилучшим выходом было бы <input type="text" class="long" data-id="40" name="q40">.
+      </p>
+      <p>
+        С любовью, <input type="text" class="medium" data-id="41" name="q41"><br>
+        Дата: <input type="date" data-id="42" name="q42">
+      </p>
+    </form>
+
+    <div class="actions">
+      <button type="button" id="submitBtn" class="btn-primary" onclick="submitAndDownload()">Отправить и скачать PDF</button>
+      <button type="button" id="downloadBtn" class="btn-secondary" onclick="downloadOnlyPdf()">Только скачать PDF</button>
+      <button type="button" class="btn-secondary" onclick="window.print()">Сохранить в PDF / Печать</button>
+    </div>
+    <div id="status" class="status"></div>
+  </div>
+
+  <script>
+    // Ссылка на веб-приложение Google Apps Script (см. README.md, шаг 2).
+    // Именно оно сохраняет PDF в папку Google Диска.
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxB4zr_C_nldlPSDLkmoGDLQ2-NbXbTZcjjlIXXYEDKj8oynAiU21snNuCtcALh-XhWxg/exec';
+
+    function setStatus(msg, isError) {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      el.className = isError ? 'status error' : 'status';
+    }
+
+    function setBusy(busy) {
+      document.getElementById('submitBtn').disabled = busy;
+      document.getElementById('downloadBtn').disabled = busy;
+    }
+
+    function collectAnswers() {
+      const inputs = document.querySelectorAll('#letterForm input[data-id]');
+      const answers = {};
+      inputs.forEach(inp => {
+        answers['q' + inp.dataset.id] = inp.value.trim();
+      });
+      return answers;
+    }
+
+    function formatDate(value) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+      return m ? m[3] + '.' + m[2] + '.' + m[1] : (value || '');
+    }
+
+    function answerValue(id) {
+      const inp = document.querySelector('#letterForm input[data-id="' + id + '"]');
+      if (!inp) return '';
+      const val = inp.value.trim();
+      if (inp.type === 'date') return formatDate(val);
+      return val;
+    }
+
+    // Разбирает текст письма на куски: обычный текст и пропуски с ответами.
+    function getLetterParagraphs() {
+      const p = document.getElementById('letterText');
+      let raw = '';
+      p.childNodes.forEach(n => {
+        if (n.nodeType === Node.TEXT_NODE) raw += n.nodeValue;
+        else if (n.tagName === 'INPUT') raw += '\u0001' + (n.dataset.id || '') + '\u0002';
+      });
+
+      const segs = [];
+      const re = /\u0001(\d+)\u0002/g;
+      let last = 0, m;
+
+      function addText(t) {
+        t = t.replace(/\s+/g, ' ');
+        if (t) segs.push({ type: 'text', value: t });
+      }
+
+      while ((m = re.exec(raw))) {
+        addText(raw.slice(last, m.index));
+        segs.push({ type: 'answer', value: answerValue(m[1]) });
+        last = re.lastIndex;
+      }
+      addText(raw.slice(last));
+
+      if (segs.length && segs[0].type === 'text') segs[0].value = segs[0].value.replace(/^\s+/, '');
+      if (segs.length && segs[segs.length - 1].type === 'text') {
+        segs[segs.length - 1].value = segs[segs.length - 1].value.replace(/\s+$/, '');
+      }
+      return segs;
+    }
+
+    function toPdfInline(segs) {
+      return segs.map(s => {
+        if (s.type === 'text') return { text: s.value };
+        const val = s.value || '__________';
+        return {
+          text: val,
+          bold: true,
+          color: '#c62828'
+        };
+      });
+    }
+
+    function buildPdfDefinition(respondent) {
+      const content = [];
+      content.push({
+        text: 'Мое письмо о супруге',
+        fontSize: 18,
+        bold: true,
+        color: '#1a237e',
+        margin: [0, 0, 0, 6]
+      });
+      content.push({
+        text: 'Участник: ' + respondent,
+        fontSize: 11,
+        color: '#666666',
+        margin: [0, 0, 0, 14]
+      });
+
+      const letterSegments = getLetterParagraphs();
+      if (letterSegments.length) {
+        content.push({
+          text: toPdfInline(letterSegments),
+          alignment: 'justify',
+          fontSize: 12,
+          lineHeight: 1.35,
+          margin: [0, 0, 0, 10]
+        });
+      }
+
+      content.push({
+        text: toPdfInline([
+          { type: 'text', value: 'С любовью, ' },
+          { type: 'answer', value: answerValue('41') }
+        ]),
+        fontSize: 12,
+        margin: [0, 8, 0, 6]
+      });
+      content.push({
+        text: toPdfInline([
+          { type: 'text', value: 'Дата: ' },
+          { type: 'answer', value: answerValue('42') }
+        ]),
+        fontSize: 12,
+        margin: [0, 0, 0, 0]
+      });
+
+      return {
+        info: { title: 'Мое письмо о супруге', author: respondent },
+        pageSize: 'A4',
+        pageMargins: [50, 50, 50, 50],
+        defaultStyle: { font: 'Roboto', fontSize: 12, color: '#222222' },
+        content: content
+      };
+    }
+
+    function safeName(name) {
+      return (name || 'Без имени').replace(/[^0-9A-Za-zА-Яа-яЁё _-]/g, '_').replace(/\s+/g, '_').slice(0, 60) || 'Без_имени';
+    }
+
+    function buildFileName(respondent) {
+      const d = new Date();
+      const p = n => String(n).padStart(2, '0');
+      const stamp = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes());
+      return 'Мое_письмо_' + safeName(respondent) + '_' + stamp + '.pdf';
+    }
+
+    function makePdfBase64(respondent) {
+      return new Promise((resolve, reject) => {
+        try {
+          const dd = buildPdfDefinition(respondent);
+          pdfMake.createPdf(dd).getBase64(
+            base64 => resolve(base64),
+            err => reject(err || new Error('Не удалось создать PDF'))
+          );
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function downloadBase64Pdf(base64, filename) {
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    function isScriptConfigured() {
+      return typeof SCRIPT_URL === 'string' && /^https:\/\/script\.google\.com\//.test(SCRIPT_URL.trim());
+    }
+
+    async function sendToDrive(payload) {
+      // text/plain не вызывает CORS-предпроверку; Apps Script читает тело в doPost.
+      await fetch(SCRIPT_URL.trim(), {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    async function downloadOnlyPdf() {
+      if (typeof pdfMake === 'undefined') {
+        setStatus('Библиотека PDF не загрузилась. Проверьте интернет и обновите страницу.', true);
+        return;
+      }
+      const respondent = document.getElementById('respondentName').value.trim() || 'Без имени';
+      setBusy(true);
+      setStatus('Готовим PDF...', false);
+      try {
+        const base64 = await makePdfBase64(respondent);
+        downloadBase64Pdf(base64, buildFileName(respondent));
+        setStatus('PDF скачан.', false);
+      } catch (err) {
+        console.error(err);
+        setStatus('Ошибка при создании PDF: ' + (err && err.message ? err.message : err), true);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function submitAndDownload() {
+      if (typeof pdfMake === 'undefined') {
+        setStatus('Библиотека PDF не загрузилась. Проверьте интернет и обновите страницу.', true);
+        return;
+      }
+      const respondent = document.getElementById('respondentName').value.trim() || 'Без имени';
+      const answers = collectAnswers();
+      const filename = buildFileName(respondent);
+
+      setBusy(true);
+      setStatus('Готовим PDF...', false);
+      try {
+        const base64 = await makePdfBase64(respondent);
+        downloadBase64Pdf(base64, filename);
+
+        if (!isScriptConfigured()) {
+          setStatus('PDF скачан. Файл не отправлен на Google Диск: в index.html не указана ссылка SCRIPT_URL (см. README.md).', true);
+          return;
+        }
+
+        setStatus('PDF скачан. Отправляем файл на Google Диск...', false);
+        await sendToDrive({ respondent: respondent, answers: answers, filename: filename, pdfBase64: base64 });
+        setStatus('Готово: PDF скачан, и файл отправлен в папку на Google Диске.', false);
+      } catch (err) {
+        console.error(err);
+        setStatus('Ошибка: ' + (err && err.message ? err.message : err), true);
+      } finally {
+        setBusy(false);
+      }
+    }
+  </script>
+</body>
+</html>
